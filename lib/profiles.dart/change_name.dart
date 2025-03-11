@@ -8,7 +8,6 @@ import 'package:flutter_application_1/utils/static_data.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
-
 class ChangeNameScreen extends StatefulWidget {
   const ChangeNameScreen({super.key});
 
@@ -67,7 +66,7 @@ class _ChangeNameScreenState extends State<ChangeNameScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title : const Text("Update Name"),
+        title: const Text("Update Name"),
       ),
       body: Center(
         child: Column(
@@ -80,7 +79,7 @@ class _ChangeNameScreenState extends State<ChangeNameScreen> {
                   if (value == null || value.isEmpty) {
                     showMySnakbarWidget(context, 'Name is required!');
                   }
-                    return null;
+                  return null;
                 }),
             SizedBox(
               height: height * 0.06,
@@ -89,7 +88,7 @@ class _ChangeNameScreenState extends State<ChangeNameScreen> {
                 onTap: () {
                   updateName();
                 },
-                child:const ClickButtonWidget(text: "Update Name"))
+                child: const ClickButtonWidget(text: "Update Name"))
           ],
         ),
       ),

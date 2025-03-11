@@ -1,3 +1,5 @@
+
+
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
@@ -31,3 +33,15 @@ class ProfileWidget extends StatelessWidget {
     );
   }
 }
+
+
+// Widget custtomText({required String text}){
+//   return Text(
+//     text!,
+//     style: TextStyle(
+//       fontSize: 20,
+//       fontWeight: FontWeight.bold,
+//     ),
+//     textAlign: Text(data),
+//   );
+// }

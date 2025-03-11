@@ -1,27 +1,22 @@
 // ignore_for_file: prefer_typing_uninitialized_variables
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
+
 import 'package:audioplayers/audioplayers.dart';
-
-import 'package:flutter_application_1/screens/controllers/my_audio_controller.dart';
-import 'package:flutter_application_1/screens/pdf.dart';
-import 'package:flutter_application_1/screens/video_container.dart';
-import 'package:flutter_application_1/screens/map_screen.dart';
-
-import 'package:flutter_application_1/utils/static_data.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/controllers/my_audio_controller.dart';
+import 'package:flutter_application_1/screens/map_screen.dart';
+import 'package:flutter_application_1/screens/pdf.dart';
+import 'package:flutter_application_1/screens/video_container.dart';
+import 'package:flutter_application_1/utils/static_data.dart';
 import 'package:get/get.dart';
-
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:path_provider/path_provider.dart';
-
-import 'dart:convert';
-import 'package:http/http.dart' as http;
 
 class ChatScreen extends StatefulWidget {
   final String? username;
@@ -368,7 +363,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   child: Container(
                 height: height,
                 width: width,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                     image: DecorationImage(
                         image: NetworkImage(
                             "https://i.pinimg.com/originals/97/c0/07/97c00759d90d786d9b6096d274ad3e07.png"),
@@ -497,8 +492,8 @@ class _ChatScreenState extends State<ChatScreen> {
             borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(isSender ? 15 : 0),
                 topRight: Radius.circular(isSender ? 15 : 0),
-                bottomLeft: Radius.circular(15),
-                bottomRight: Radius.circular(0))),
+                bottomLeft: const Radius.circular(15),
+                bottomRight: const Radius.circular(0))),
         child: IntrinsicWidth(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -639,7 +634,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                                   ),
                                                 );
                                               } else {
-                                                throw FormatException(
+                                                throw const FormatException(
                                                     'Missing location data');
                                               }
                                             }

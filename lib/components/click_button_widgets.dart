@@ -6,7 +6,7 @@ class ClickButtonWidget extends StatelessWidget {
   final Color textColor;
   final Color borderColor;
   final double borderWidth;
-  final List<BoxShadow>? boxShadow; 
+  final List<BoxShadow>? boxShadow;
 
   const ClickButtonWidget({
     Key? key,
@@ -27,7 +27,7 @@ class ClickButtonWidget extends StatelessWidget {
       height: height * 0.06,
       width: width * 0.8,
       decoration: BoxDecoration(
-        boxShadow: boxShadow ?? [], 
+        boxShadow: boxShadow ?? [],
         color: buttonColor,
         border: Border.all(color: borderColor, width: borderWidth),
         borderRadius: const BorderRadius.all(Radius.circular(50)),
