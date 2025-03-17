@@ -10,13 +10,14 @@ import 'package:file_picker/file_picker.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/controllers/my_audio_controller.dart';
-import 'package:flutter_application_1/screens/map_screen.dart';
 import 'package:flutter_application_1/screens/pdf.dart';
 import 'package:flutter_application_1/screens/video_container.dart';
 import 'package:flutter_application_1/utils/static_data.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+
+import '../google_map/map_screen.dart';
 
 class ChatScreen extends StatefulWidget {
   final String? username;
@@ -136,8 +137,20 @@ class _ChatScreenState extends State<ChatScreen> {
                 label: 'Location',
                 color: Colors.green,
                 onTap: () async {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const MapScreen(),
+                    ),
+                  ).then((location) {
+                    if (location != null) {
+                      print(
+                          'Selected Location: ${location['latitude']}, ${location['longitude']}');
+                      print('Address: ${location['address']}');
+                    }
+                  });
                   print("ayaz");
-                  pickLocation();
+                  // pickLocation();
                 },
               ),
             ],
@@ -147,27 +160,27 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
-  Future<void> pickLocation() async {
-    Navigator.pop(context);
-    final result = await Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const MapScreen()),
-    );
-    if (result != null && result is Map<String, dynamic>) {
-      // Create a location message object
-      final locationMessage = {
-        'type': 'location',
-        'data': {
-          'latitude': result['latitude'],
-          'longitude': result['longitude'],
-          'address': result['address'] ?? '',
-        }
-      };
+  // Future<void> pickLocation() async {
+  //   Navigator.pop(context);
+  //   final result = await Navigator.push(
+  //     context,
+  //     MaterialPageRoute(builder: (context) => const MapScreen()),
+  //   );
+  //   if (result != null && result is Map<String, dynamic>) {
+  //     // Create a location message object
+  //     final locationMessage = {
+  //       'type': 'location',
+  //       'data': {
+  //         'latitude': result['latitude'],
+  //         'longitude': result['longitude'],
+  //         'address': result['address'] ?? '',
+  //       }
+  //     };
 
-      // Send as a properly formatted JSON string
-      _onSendMessage(jsonEncode(locationMessage), "location", "");
-    }
-  }
+  //     // Send as a properly formatted JSON string
+  //     _onSendMessage(jsonEncode(locationMessage), "location", "");
+  //   }
+  // }
 
   Widget _buildGridItem({
     required IconData icon,
@@ -235,7 +248,7 @@ class _ChatScreenState extends State<ChatScreen> {
       final reference = FirebaseStorage.instance.ref().child(fileName);
       await reference.putFile(file);
       String downloadUrl = await reference.getDownloadURL();
-      _onSendMessage(downloadUrl, "image", "");
+      _onSendMessage(downloadUrl, "img", "");
     }
   }
 
@@ -620,19 +633,19 @@ class _ChatScreenState extends State<ChatScreen> {
                                                       null &&
                                                   locationData['longitude'] !=
                                                       null) {
-                                                Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        MapScreen(
-                                                      latitude: locationData[
-                                                          'latitude'],
-                                                      longitude: locationData[
-                                                          'longitude'],
-                                                      isViewer: true,
-                                                    ),
-                                                  ),
-                                                );
+                                                // Navigator.push(
+                                                //   context,
+                                                //   MaterialPageRoute(
+                                                //     builder: (context) =>
+                                                //         MapScreen(
+                                                //       latitude: locationData[
+                                                //           'latitude'],
+                                                //       longitude: locationData[
+                                                //           'longitude'],
+                                                //       isViewer: true,
+                                                //     ),
+                                                //   ),
+                                                // );
                                               } else {
                                                 throw const FormatException(
                                                     'Missing location data');
